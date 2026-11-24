@@ -10,6 +10,21 @@ export interface JournalDef {
   component: ReactNode;
 }
 
+// ============ HELPERS ============
+const getCurrentDate = () => {
+  const now = new Date();
+  return `${String(now.getDate()).padStart(2, '0')}.${String(now.getMonth() + 1).padStart(2, '0')}`;
+};
+
+const getCurrentTime = () => {
+  const now = new Date();
+  return `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+};
+
+const getCurrentDateTime = () => {
+  return `${getCurrentDate()}, ${getCurrentTime()}`;
+};
+
 // ============ SHARED UI ============
 function NormBanner({ norms }: { norms: string[] }) {
   return (
