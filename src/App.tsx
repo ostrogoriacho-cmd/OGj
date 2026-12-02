@@ -1,15 +1,24 @@
 import { useState } from 'react';
 import { journals } from './journals';
+import { useAuth } from './AuthContext';
+import AdminPanel from './AdminPanel';
 
 function App() {
+  const { currentUser, logout, isAdmin } = useAuth();
   const [activeJournal, setActiveJournal] = useState(1);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [showAdmin, setShowAdmin] = useState(false);
   const [pointName, setPointName] = useState('ОстроГорячо');
   const [address, setAddress] = useState('г. Донецк, ул. Горького, 72');
   const [period, setPeriod] = useState('');
   const [responsible, setResponsible] = useState('');
 
-  const current = journals.find(j => j.id === activeJournal)!;
+  // Фильтрация журналов по правам доступа
+  const availableJournals = currentUser?.role === 'admin'
+    ? journals
+    : journals.filter(j => currentUser?.assignedJournals.includes(j.id));
+
+  const current = availableJournals.find(j => j.id === activeJournal) || availableJournals[0];
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-red-50 via-white to-amber-50 print:bg-white">
@@ -37,10 +46,26 @@ function App() {
               </p>
             </div>
           </div>
-          <div className="ml-auto hidden md:flex items-center gap-2 print:hidden">
-            <span className="bg-white/20 px-3 py-1 rounded-full text-xs font-medium">
-              {journals.length} журналов
-            </span>
+          <div className="ml-auto flex items-center gap-3 print:hidden">
+            {isAdmin && (
+              <button
+                onClick={() => setShowAdmin(true)}
+                className="bg-white/20 hover:bg-white/30 px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 transition-colors"
+              >
+                <span>⚙️</span> Админ
+              </button>
+            )}
+            <div className="hidden md:flex items-center gap-2">
+              <span className="bg-white/20 px-3 py-1 rounded-full text-xs font-medium">
+                {currentUser?.fullName}
+              </span>
+              <button
+                onClick={logout}
+                className="bg-white/20 hover:bg-white/30 px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 transition-colors"
+              >
+                <span>🚪</span> Выход
+              </button>
+            </div>
           </div>
         </div>
       </header>
@@ -63,7 +88,7 @@ function App() {
             </div>
           </div>
           <nav className="overflow-y-auto h-[calc(100vh-60px)] p-2">
-            {journals.map(j => (
+            {availableJournals.map(j => (
               <button
                 key={j.id}
                 onClick={() => { setActiveJournal(j.id); setSidebarOpen(false); }}
@@ -142,9 +167,19 @@ function App() {
             </div>
             <p>Журналы ведутся в соответствии с требованиями СанПиН и ХАССП</p>
             <p className="mt-1">© {pointName} • {address}</p>
+            {currentUser && (
+              <p className="mt-2 text-gray-500">
+                Пользователь: <strong>{currentUser.fullName}</strong> • 
+                {currentUser.role === 'admin' ? ' 👑 Администратор' : ' 👤 Пользователь'} • 
+                {currentUser.canEdit ? ' ✓ Редактирование' : ' ✗ Только просмотр'}
+              </p>
+            )}
           </footer>
         </main>
       </div>
+
+      {/* Admin Panel Modal */}
+      {showAdmin && isAdmin && <AdminPanel onClose={() => setShowAdmin(false)} />}
     </div>
   );
 }
