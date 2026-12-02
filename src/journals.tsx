@@ -166,7 +166,7 @@ function Journal1() {
   return (
     <>
       <NormBanner norms={['Холодильники: 0…+5 °C', 'Морозильник: ≤ −18 °C', 'Салатетта: ≤ +6 °C', 'Заполнять 2 раза в смену']} />
-      <ActionButtons onAdd={() => { setEditId(null); setF({ date: '', time: '', fridge1: '', fridge2: '', freezer: '', saladette: '', signature: '', notes: '' }); setShowForm(true); }}
+      <ActionButtons onAdd={() => { setEditId(null); setF({ date: getCurrentDate(), time: getCurrentTime(), fridge1: '', fridge2: '', freezer: '', saladette: '', signature: '', notes: '' }); setShowForm(true); }}
         onPrint={() => window.print()} total={records.length} violations={violations} />
       <TableWrapper>
         <table className="w-full text-sm">
@@ -255,7 +255,7 @@ function Journal2() {
   return (
     <>
       <NormBanner norms={['Замена при: потемнении, пене, дыме, горечи', 'ПК > 25% — замена обязательна', 'Хранение жира: 3 года']} />
-      <ActionButtons onAdd={() => { setEditId(null); setF({ date: '', time: '', bath1: '', bath2: '', quality: '', pk: '', signature: '', replacement: '', repSign: '' }); setShowForm(true); }}
+      <ActionButtons onAdd={() => { setEditId(null); setF({ date: getCurrentDate(), time: getCurrentTime(), bath1: '', bath2: '', quality: '', pk: '', signature: '', replacement: '', repSign: '' }); setShowForm(true); }}
         onPrint={() => window.print()} total={records.length} violations={violations} />
       <TableWrapper>
         <table className="w-full text-sm">
@@ -356,7 +356,7 @@ function Journal3() {
   return (
     <>
       <NormBanner norms={['Курица: ≥ +74 °C', 'Котлета говядина: ≥ +71 °C']} />
-      <ActionButtons onAdd={() => { setEditId(null); setF({ datetime: '', product: '', weight: '', cookTime: '', temp: '', signature: '', result: '' }); setShowForm(true); }}
+      <ActionButtons onAdd={() => { setEditId(null); setF({ datetime: getCurrentDateTime(), product: '', weight: '', cookTime: '', temp: '', signature: '', result: '' }); setShowForm(true); }}
         onPrint={() => window.print()} total={records.length} violations={violations} />
       <TableWrapper>
         <table className="w-full text-sm">
@@ -441,7 +441,7 @@ function Journal4() {
   return (
     <>
       <NormBanner norms={['t° ≥ +65 °C', 'Время ≤ 60 мин', 'Остыло ниже +65 °C — подогрев ЗАПРЕЩЁН, только списание']} />
-      <ActionButtons onAdd={() => { setEditId(null); setF({ date: '', setTime: '', product: '', tempStart: '', temp30: '', temp60: '', writeOffTime: '', reason: '', signature: '' }); setShowForm(true); }}
+      <ActionButtons onAdd={() => { setEditId(null); setF({ date: getCurrentDate(), setTime: getCurrentTime(), product: '', tempStart: '', temp30: '', temp60: '', writeOffTime: '', reason: '', signature: '' }); setShowForm(true); }}
         onPrint={() => window.print()} total={records.length} violations={violations} />
       <TableWrapper>
         <table className="w-full text-sm">
@@ -529,7 +529,7 @@ function Journal5() {
   return (
     <>
       <NormBanner norms={['Ежедневная обработка после каждой смены', 'Полная дезинфекция — по графику', 'Средства — только разрешённые']} />
-      <ActionButtons onAdd={() => { setEditId(null); setF({ date: '', equipment: '', type: '', agent: '', time: '', signature: '' }); setShowForm(true); }}
+      <ActionButtons onAdd={() => { setEditId(null); setF({ date: getCurrentDate(), equipment: '', type: '', agent: '', time: getCurrentTime(), signature: '' }); setShowForm(true); }}
         onPrint={() => window.print()} total={records.length} violations={0} />
       <TableWrapper>
         <table className="w-full text-sm">
@@ -606,7 +606,7 @@ function Journal6() {
   return (
     <>
       <NormBanner norms={['Молоко УП: макс. 24 ч при 0…+5 °C', 'Соусы и салатетта — по Реестру (Разд. 3)', 'Маркировка обязательна']} />
-      <ActionButtons onAdd={() => { setEditId(null); setF({ datetime: '', product: '', shelfLife: '', validUntil: '', signature: '', note: '' }); setShowForm(true); }}
+      <ActionButtons onAdd={() => { setEditId(null); setF({ datetime: getCurrentDateTime(), product: '', shelfLife: '', validUntil: '', signature: '', note: '' }); setShowForm(true); }}
         onPrint={() => window.print()} total={records.length} violations={0} />
       <TableWrapper>
         <table className="w-full text-sm">
@@ -683,7 +683,7 @@ function Journal7() {
   return (
     <>
       <NormBanner norms={['При симптомах (диарея, рвота, t°, гнойнички) — НЕМЕДЛЕННОЕ ОТСТРАНЕНИЕ', 'Опрос ежедневно перед сменой']} />
-      <ActionButtons onAdd={() => { setEditId(null); setF({ date: '', fio: '', position: '', survey: '', hands: '', empSign: '', mgrSign: '' }); setShowForm(true); }}
+      <ActionButtons onAdd={() => { setEditId(null); setF({ date: getCurrentDate(), fio: '', position: '', survey: '', hands: '', empSign: '', mgrSign: '' }); setShowForm(true); }}
         onPrint={() => window.print()} total={records.length} violations={records.filter(r => hasIssue(r.survey)).length} />
       <TableWrapper>
         <table className="w-full text-sm">
@@ -762,7 +762,7 @@ function Journal8() {
   return (
     <>
       <NormBanner norms={['Лёд брать ТОЛЬКО СОВКОМ', 'Совок — в холдере', 'Еженедельная дезинфекция бункера']} />
-      <ActionButtons onAdd={() => { setEditId(null); setF({ date: '', time: '', iceState: '', scoop: '', cleanliness: '', wash: '', signature: '' }); setShowForm(true); }}
+      <ActionButtons onAdd={() => { setEditId(null); setF({ date: getCurrentDate(), time: getCurrentTime(), iceState: '', scoop: '', cleanliness: '', wash: '', signature: '' }); setShowForm(true); }}
         onPrint={() => window.print()} total={records.length} violations={0} />
       <TableWrapper>
         <table className="w-full text-sm">
@@ -842,7 +842,7 @@ function Journal9() {
   return (
     <>
       <NormBanner norms={['Списание при истечении срока хранения', 'Подпись повара и управляющего обязательна', 'Учёт для инвентаризации']} />
-      <ActionButtons onAdd={() => { setEditId(null); setF({ date: '', time: '', product: '', qty: '', reason: '', chefSign: '', mgrSign: '' }); setShowForm(true); }}
+      <ActionButtons onAdd={() => { setEditId(null); setF({ date: getCurrentDate(), time: getCurrentTime(), product: '', qty: '', reason: '', chefSign: '', mgrSign: '' }); setShowForm(true); }}
         onPrint={() => window.print()} total={records.length} violations={0} />
       <TableWrapper>
         <table className="w-full text-sm">
@@ -937,7 +937,7 @@ function Journal10() {
         </div>
       </div>
       <NormBanner norms={['Ежедневно — автопромывка + мойка контейнера', 'Еженедельно — глубокая очистка с разборкой и тест-напитком', 'Декальцинация — по регламенту производителя']} />
-      <ActionButtons onAdd={() => { setEditId(null); setF({ date: '', time: '', cleanType: '', actions: '', testDrink: '', barSign: '', mgrSign: '' }); setShowForm(true); }}
+      <ActionButtons onAdd={() => { setEditId(null); setF({ date: getCurrentDate(), time: getCurrentTime(), cleanType: '', actions: '', testDrink: '', barSign: '', mgrSign: '' }); setShowForm(true); }}
         onPrint={() => window.print()} total={records.length} violations={0} />
       <TableWrapper>
         <table className="w-full text-sm">
