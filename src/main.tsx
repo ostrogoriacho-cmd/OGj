@@ -1,6 +1,24 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import "./index.css";
-import App from "./App.tsx";
+import { AuthProvider, useAuth } from './AuthContext';
+import App from './App';
+import LoginPage from './LoginPage';
 
-ReactDOM.createRoot(document.getElementById("root")!).render(<App />);
+function AppWithAuth() {
+  const { currentUser } = useAuth();
+
+  if (!currentUser) {
+    return <LoginPage />;
+  }
+
+  return <App />;
+}
+
+ReactDOM.createRoot(document.getElementById("root")!).render(
+  <React.StrictMode>
+    <AuthProvider>
+      <AppWithAuth />
+    </AuthProvider>
+  </React.StrictMode>
+);
