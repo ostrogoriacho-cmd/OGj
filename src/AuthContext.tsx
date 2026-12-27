@@ -16,6 +16,8 @@ const defaultUsers: User[] = [
     role: 'admin',
     assignedJournals: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
     canEdit: true,
+    responsiblePersons: ['Иванов И.И.', 'Петров П.П.', 'Сидоров С.С.', 'Бармен А.', 'Бармен Б.', 'Повар В.'],
+    address: 'г. Донецк, ул. Горького, 72',
   },
   {
     id: '2',
@@ -25,6 +27,8 @@ const defaultUsers: User[] = [
     role: 'user',
     assignedJournals: [1, 2, 3, 4, 9],
     canEdit: true,
+    responsiblePersons: ['Иванов И.И.', 'Петров П.П.'],
+    address: 'г. Донецк, ул. Горького, 72',
   },
   {
     id: '3',
@@ -34,6 +38,8 @@ const defaultUsers: User[] = [
     role: 'user',
     assignedJournals: [1, 5, 7],
     canEdit: true,
+    responsiblePersons: ['Петров П.П.', 'Сидоров С.С.'],
+    address: 'г. Донецк, ул. Горького, 72',
   },
   {
     id: '4',
@@ -43,6 +49,8 @@ const defaultUsers: User[] = [
     role: 'user',
     assignedJournals: [6, 8, 10],
     canEdit: false,
+    responsiblePersons: ['Сидоров С.С.', 'Бармен А.', 'Бармен Б.'],
+    address: 'г. Донецк, ул. Горького, 72',
   },
 ];
 

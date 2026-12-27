@@ -14,7 +14,11 @@ export default function AdminPanel({ onClose }: { onClose: () => void }) {
     role: 'user' as 'admin' | 'user',
     assignedJournals: [] as number[],
     canEdit: true,
+    responsiblePersons: [] as string[],
+    address: '',
   });
+
+  const [newPerson, setNewPerson] = useState('');
 
   const resetForm = () => {
     setFormData({
@@ -24,8 +28,11 @@ export default function AdminPanel({ onClose }: { onClose: () => void }) {
       role: 'user',
       assignedJournals: [],
       canEdit: true,
+      responsiblePersons: [],
+      address: '',
     });
     setEditUser(null);
+    setNewPerson('');
   };
 
   const handleEdit = (user: User) => {
@@ -36,9 +43,28 @@ export default function AdminPanel({ onClose }: { onClose: () => void }) {
       role: user.role,
       assignedJournals: user.assignedJournals,
       canEdit: user.canEdit,
+      responsiblePersons: user.responsiblePersons,
+      address: user.address,
     });
     setEditUser(user);
     setShowForm(true);
+  };
+
+  const addPerson = () => {
+    if (newPerson.trim() && !formData.responsiblePersons.includes(newPerson.trim())) {
+      setFormData({
+        ...formData,
+        responsiblePersons: [...formData.responsiblePersons, newPerson.trim()],
+      });
+      setNewPerson('');
+    }
+  };
+
+  const removePerson = (person: string) => {
+    setFormData({
+      ...formData,
+      responsiblePersons: formData.responsiblePersons.filter(p => p !== person),
+    });
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -265,6 +291,63 @@ export default function AdminPanel({ onClose }: { onClose: () => void }) {
                     </label>
                   ))}
                 </div>
+              </div>
+
+              {/* Адрес заведения */}
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">📍 Адрес заведения</label>
+                <input
+                  type="text"
+                  value={formData.address}
+                  onChange={e => setFormData({ ...formData, address: e.target.value })}
+                  placeholder="г. Донецк, ул. Горького, 72"
+                  className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-400"
+                />
+              </div>
+
+              {/* Список ответственных */}
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-1">
+                  👥 Список ответственных лиц (для выбора в журнале)
+                </label>
+                <div className="flex gap-2 mb-2">
+                  <input
+                    type="text"
+                    value={newPerson}
+                    onChange={e => setNewPerson(e.target.value)}
+                    onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); addPerson(); } }}
+                    placeholder="Введите ФИО и нажмите Добавить"
+                    className="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-400"
+                  />
+                  <button
+                    type="button"
+                    onClick={addPerson}
+                    className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm font-medium"
+                  >
+                    Добавить
+                  </button>
+                </div>
+                {formData.responsiblePersons.length > 0 ? (
+                  <div className="flex flex-wrap gap-2 border border-gray-200 rounded-lg p-3">
+                    {formData.responsiblePersons.map(person => (
+                      <span
+                        key={person}
+                        className="inline-flex items-center gap-1 bg-red-50 border border-red-200 text-red-700 px-2.5 py-1 rounded-full text-xs font-medium"
+                      >
+                        {person}
+                        <button
+                          type="button"
+                          onClick={() => removePerson(person)}
+                          className="text-red-400 hover:text-red-700 ml-1"
+                        >
+                          ×
+                        </button>
+                      </span>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="text-xs text-gray-400 italic">Список пуст. Добавьте ответственных лиц.</p>
+                )}
               </div>
 
               <div className="flex gap-3 pt-4 border-t">
