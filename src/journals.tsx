@@ -1,4 +1,5 @@
 import { useState, ReactNode } from 'react';
+import { useUserData } from './UserDataContext';
 
 // ============ TYPES ============
 export interface JournalDef {
@@ -24,6 +25,25 @@ const getCurrentTime = () => {
 const getCurrentDateTime = () => {
   return `${getCurrentDate()}, ${getCurrentTime()}`;
 };
+
+// ============ SIGNATURE SELECT COMPONENT ============
+function SignatureSelect({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+  const { responsiblePersons } = useUserData();
+
+  return (
+    <select
+      value={value}
+      onChange={e => onChange(e.target.value)}
+      className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-400"
+      required
+    >
+      <option value="">— Выберите ответственного —</option>
+      {responsiblePersons.map(person => (
+        <option key={person} value={person}>{person}</option>
+      ))}
+    </select>
+  );
+}
 
 // ============ SHARED UI ============
 function NormBanner({ norms }: { norms: string[] }) {
@@ -217,7 +237,10 @@ function Journal1() {
             <div><label className={labelCls}>Морозильник <span className="text-xs text-gray-400">(≤ −18°C)</span></label><input className={inputCls} value={f.freezer} onChange={e => setF({ ...f, freezer: e.target.value })} required /></div>
             <div><label className={labelCls}>Салатетта <span className="text-xs text-gray-400">(≤ +6°C)</span></label><input className={inputCls} value={f.saladette} onChange={e => setF({ ...f, saladette: e.target.value })} required /></div>
           </div>
-          <div><label className={labelCls}>Подпись</label><input className={inputCls} value={f.signature} onChange={e => setF({ ...f, signature: e.target.value })} required /></div>
+          <div>
+            <label className={labelCls}>Подпись</label>
+            <SignatureSelect value={f.signature} onChange={(v) => setF({ ...f, signature: v })} />
+          </div>
           <div><label className={labelCls}>Замечания</label><textarea className={inputCls} rows={2} value={f.notes} onChange={e => setF({ ...f, notes: e.target.value })} /></div>
           <div className="flex gap-3 pt-2">
             <button type="submit" className="flex-1 bg-red-600 hover:bg-red-700 text-white py-2.5 rounded-lg font-medium text-sm">{editId ? 'Сохранить' : 'Добавить'}</button>
@@ -308,11 +331,17 @@ function Journal2() {
           <div><label className={labelCls}>Признаки качества</label><input className={inputCls} value={f.quality} onChange={e => setF({ ...f, quality: e.target.value })} required /></div>
           <div className="grid grid-cols-2 gap-4">
             <div><label className={labelCls}>ПК, % <span className="text-xs text-gray-400">(норма ≤ 25%)</span></label><input className={inputCls} value={f.pk} onChange={e => setF({ ...f, pk: e.target.value })} required /></div>
-            <div><label className={labelCls}>Подпись повара</label><input className={inputCls} value={f.signature} onChange={e => setF({ ...f, signature: e.target.value })} required /></div>
+            <div>
+              <label className={labelCls}>Подпись повара</label>
+              <SignatureSelect value={f.signature} onChange={(v) => setF({ ...f, signature: v })} />
+            </div>
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div><label className={labelCls}>Замена масла</label><input className={inputCls} value={f.replacement} onChange={e => setF({ ...f, replacement: e.target.value })} /></div>
-            <div><label className={labelCls}>Подпись отв.</label><input className={inputCls} value={f.repSign} onChange={e => setF({ ...f, repSign: e.target.value })} /></div>
+            <div>
+              <label className={labelCls}>Подпись отв.</label>
+              <SignatureSelect value={f.repSign} onChange={(v) => setF({ ...f, repSign: v })} />
+            </div>
           </div>
           <div className="flex gap-3 pt-2">
             <button type="submit" className="flex-1 bg-red-600 hover:bg-red-700 text-white py-2.5 rounded-lg font-medium text-sm">{editId ? 'Сохранить' : 'Добавить'}</button>

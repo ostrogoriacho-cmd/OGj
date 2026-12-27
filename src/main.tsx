@@ -2,6 +2,7 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import "./index.css";
 import { AuthProvider, useAuth } from './AuthContext';
+import { UserDataProvider } from './UserDataContext';
 import App from './App';
 import LoginPage from './LoginPage';
 
@@ -18,7 +19,9 @@ function AppWithAuth() {
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <AuthProvider>
-      <AppWithAuth />
+      <UserDataProvider>
+        <AppWithAuth />
+      </UserDataProvider>
     </AuthProvider>
   </React.StrictMode>
 );
