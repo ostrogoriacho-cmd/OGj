@@ -13,7 +13,10 @@ function AppWithAuth() {
     return <LoginPage />;
   }
 
-  return <App />;
+  // A changed scope must immediately discard old dialogs, drafts and filters.
+  const scope=JSON.stringify([currentUser.id,currentUser.role,currentUser.canEdit,
+    currentUser.assignedSites,currentUser.assignedJournals]);
+  return <App key={scope}/>;
 }
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
@@ -25,3 +28,4 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
     </AuthProvider>
   </React.StrictMode>
 );
+import './bot.css';

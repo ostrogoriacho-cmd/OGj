@@ -1,0 +1,78 @@
+.topBot{margin-left:auto;white-space:nowrap}
+.topline:has(.topBot) .today{margin-left:4px;padding-left:16px;border-left:1px solid var(--line)}
+.botPage{max-width:1180px}
+.botPage .pageHead{align-items:flex-start}
+.botTabs,.timeInputs,.botActions,.botRow,.botTalk,.demoClock,.botNotice,.weekdays{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.botTabs{margin:24px 0 22px;gap:20px;border-bottom:1px solid #dce1e4}
+.botTabs button{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:4px 2px 12px;color:var(--muted);font-weight:600;border-bottom:2px solid transparent}
+.botTabs svg,.botActions svg,.demoClock svg{width:18px;height:18px}
+.botTabs button[aria-pressed=true]{color:var(--accent);border-bottom-color:currentColor}
+.botBlock,.botNotice{border:1px solid var(--line);border-radius:16px;padding:22px 24px;background:white;margin:0 0 18px;box-shadow:0 1px 3px #25354505}
+.botNotice{margin:18px clamp(15px,3.3vw,60px) 0;background:#fff8ee;border-color:#efdac1}
+.botNotice>svg{color:#a2541b}
+.botBlock .sectionLine,.botNotice .botActions{margin-top:0}
+.botPage .botBlock h2{font-size:19px}
+.botHelp,.botMain p,.noTasks p,.services p{color:var(--muted);font-size:13px;margin:6px 0}
+.botHelp{font-size:14px;max-width:790px;line-height:1.55}
+.botBlock .hint{margin-top:14px}
+.botBlock .hint+.link{margin-top:14px}
+.botRow{padding:14px 0;border-bottom:1px solid #e8edef}
+.botRow:first-child{padding-top:0;border-bottom:0}
+.botRow:last-child{padding-bottom:0;border-bottom:0}
+.botMain{flex:1;min-width:160px;overflow-wrap:anywhere}
+.botMain p{margin:4px 0 0}
+.botMain .good,.connections .good{color:var(--teal)}
+.botRow>b,.demoClock b{font-size:17px;font-variant-numeric:tabular-nums;letter-spacing:-.3px}
+.botActions{margin-top:16px;gap:8px}
+.botRow .botActions{margin:0}
+.botRow .btn,.botActions .btn,.botNotice .btn{font-size:13px;padding:6px 12px;min-height:37px}
+.noTasks{text-align:center;padding:18px 0}
+.noTasks>svg{margin:0 auto 10px;color:var(--teal);width:30px;height:30px}
+.noTasks .btn{margin-top:12px}
+.timeInputs{display:grid;grid-template-columns:repeat(2,minmax(106px,1fr)) minmax(155px,1.5fr) auto;align-items:end;margin:20px 0 24px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.ruleEdit{margin:14px 0 0;padding:16px 18px;background:var(--soft);border:1px solid var(--line);border-radius:12px}
+.ruleEdit>.field,.ruleEdit>.formGrid{margin-bottom:14px}
+.ruleEdit>.field{margin-top:12px}
+.weekdays{margin-top:17px;gap:8px}
+.weekdays button:not(.link){border:1px solid var(--line);border-radius:8px;min-width:36px;padding:7px;background:white;font-size:13px;font-weight:600}
+.weekdays button[aria-pressed=true]{border-color:#a8d7cb;background:#e6f4f0;color:#116355}
+.weekdays .link{margin-left:6px;font-size:13px}
+.botTalk{align-items:flex-start;flex-wrap:nowrap;white-space:pre-line;background:#eaf5f2;color:#23483f;border-radius:12px;padding:16px;line-height:1.65}
+.botTalk>svg{color:var(--teal);width:23px}
+.demoClock{margin:20px 0 12px;color:var(--muted);font-size:13px}
+.demoClock b{color:var(--ink)}
+.services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.services article{border:1px solid var(--line);padding:16px;border-radius:12px;overflow-wrap:anywhere}
+.services svg{width:23px;height:23px;margin-bottom:12px;color:#526b80}
+.services .link{margin-top:14px}
+.connections select{background:white;border:1px solid #cdd7de;border-radius:9px;padding:9px 10px;max-width:100%;min-width:165px}
+.connections .pairCode{user-select:all;white-space:nowrap;display:inline-block;padding:3px 7px;background:white;color:var(--ink);font-family:monospace;font-size:15px}
+.nextStep{padding:16px 0 9px}
+.nextStep>p:first-child{font-size:13px;color:var(--muted);margin:6px 0}
+.nextStep .field>span{font-size:17px;color:var(--ink)}
+.nextStep input,.nextStep select{margin-top:4px}
+.stepExample{display:block;color:#6b7987;font-size:12px}
+.nextStep .stepExample{font-size:13px;margin:6px 0}
+.nextStep textarea::placeholder,.nextStep select[data-empty=true]{color:#7a8793}
+.nextStep select option{color:var(--ink)}
+.trial>.field{margin:16px 0 8px}
+@media(max-width:1100px){
+  .timeInputs{grid-template-columns:1fr 1fr}
+  .botTabs{gap:12px}
+  .topline:has(.topBot)>span{display:none}
+}
+@media(max-width:700px){
+  .botTabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:13px 0}
+  .botTabs button{font-size:13px;padding-bottom:5px}
+  .botBlock,.botNotice{padding:16px 14px}
+  .services{grid-template-columns:1fr}
+  .botNotice .botActions,.botRow .botActions{gap:4px}
+  .botRow .btn,.botNotice .btn{padding:6px 8px}
+  .botRow{gap:9px}
+  .botTalk{padding:12px;gap:8px}
+  .timeInputs{gap:8px}
+  .timeInputs .btn{white-space:normal;font-size:12px;padding:6px}
+  .topline:has(.topBot) .today{display:none}
+  .ruleEdit{padding:12px 10px}
+  .weekdays{gap:4px}.weekdays button:not(.link){min-width:28px;padding:6px 4px}
+}

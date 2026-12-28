@@ -4,6 +4,7 @@ export interface User {
   password: string;
   fullName: string;
   role: 'admin' | 'user';
+  assignedSites?: string[];
   assignedJournals: number[];
   canEdit: boolean;
   responsiblePersons: string[];
@@ -12,7 +13,7 @@ export interface User {
 
 export interface AuthContextType {
   currentUser: User | null;
-  login: (username: string, password: string) => boolean;
+  login: (username: string, password: string) => boolean | Promise<boolean>;
   logout: () => void;
   isAdmin: boolean;
 }

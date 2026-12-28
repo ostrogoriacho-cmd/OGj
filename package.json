@@ -5,7 +5,11 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "standalone": "vite build && node scripts/standalone.mjs",
+    "bot:build": "npm run standalone && node bot/build.mjs",
+    "bot:test": "node dist/bot-check.cjs",
+    "bot:start": "node --use-system-ca dist/service.cjs"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.1.0",
